@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Thành Công · Facebook Ads, TikTok Ads, Google Ads</title>
+<meta name="description" content="Mình là Nguyễn Thành Công, làm marketing chuyên về Facebook Ads, TikTok Ads và Google Ads. Gần 3 năm làm ads, hiện làm tự do và tự động hóa công việc ads bằng Claude AI.">
+<meta name="theme-color" content="#080b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b14;
+  --bg-2:#0d1220;
+  --card:rgba(255,255,255,.035);
+  --card-solid:#111829;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --text:#eef1f8;
+  --muted:#9aa4bd;
+  --faint:#6b7590;
+  --accent:#4f8cff;
+  --accent-2:#38d6c4;
+  --grad:linear-gradient(120deg,#4f8cff,#38d6c4);
+  --radius:20px;
+  --nav-h:60px;
+  /* platform brand colors (for logos only) */
+  --fb:#0866ff;
+  --gg:#4285f4;
+  --tt:#ffffff;
+  --cl:#d97757;
+  --icons:"https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/";
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.65;overflow-x:clip;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.25;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;z-index:100;background:#fff;color:#000;padding:10px 14px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Platform logos (Simple Icons via CSS mask) ===== */
+.logo{display:inline-block;flex:none;width:22px;height:22px;background:currentColor;
+  -webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.lg-fb{--src:url("https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/facebook.svg");color:var(--fb)}
+.lg-gg{--src:url("https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/googleads.svg");color:var(--gg)}
+.lg-tt{--src:url("https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/tiktok.svg");color:var(--tt)}
+.lg-cl{--src:url("https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/claude.svg");color:var(--cl)}
+.lg-globe{--src:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E");color:var(--accent-2)}
+
+/* ===== Progress + Nav ===== */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:60}
+.nav{position:sticky;top:0;z-index:50;background:rgba(8,11,20,.78);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:10px;height:var(--nav-h);padding-right:0}
+.brand{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
+  background:var(--card-solid);border:1px solid var(--line-2);color:var(--text);font-weight:800;font-size:15px;text-decoration:none}
+.nav-links{flex:1;min-width:0;display:flex;gap:2px;list-style:none;margin:0;padding:0 16px 0 0;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;white-space:nowrap;text-decoration:none;
+  color:var(--muted);font-size:15px;font-weight:500;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.06)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:48px 0 56px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(600px 360px at 85% 0%,rgba(79,140,255,.22),transparent 70%),
+    radial-gradient(500px 320px at 0% 100%,rgba(56,214,196,.12),transparent 70%)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%)}
+.hero-grid{position:relative;display:grid;gap:40px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:500;
+  padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(34px,9vw,60px);font-weight:800;letter-spacing:-.025em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(17px,4.4vw,21px);margin-top:14px;max-width:560px}
+.hero .sub{color:var(--muted);margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;
+  font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(79,140,255,.35)}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* Orbit visual */
+.orbit{position:relative;width:min(calc(100% - 64px),320px);aspect-ratio:1;margin:28px auto}
+.ring{position:absolute;border-radius:50%;border:1px dashed var(--line-2)}
+.ring-1{inset:14%}
+.ring-2{inset:0;border-style:solid;border-color:var(--line)}
+.spin{position:absolute;inset:0;animation:spin 36s linear infinite}
+.spin-rev{animation-direction:reverse;animation-duration:28s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:var(--card-solid);border:1px solid var(--line-2);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.node .logo{width:26px;height:26px}
+.spin .node{animation:spin 36s linear infinite reverse}
+.spin-rev .node{animation:spin 28s linear infinite}
+.n-top{left:50%;top:0}
+.n-right{left:100%;top:50%}
+.n-bottom{left:50%;top:100%}
+.n-left{left:0;top:50%}
+.n-in-1{left:14.6%;top:35%}
+.n-in-2{left:85.4%;top:65%}
+.core{position:absolute;inset:32%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 25%,#1d2a48,#0d1322);border:1px solid var(--line-2);
+  box-shadow:0 0 0 8px rgba(79,140,255,.06),0 0 60px rgba(79,140,255,.25)}
+.core b{font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:.02em}
+.core small{color:var(--muted);font-size:12px;margin-top:-2px}
+
+/* Platforms strip */
+.platforms{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.platform{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+
+/* ===== Sections ===== */
+section{padding:64px 0}
+.sec-alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+.kicker::before{content:"";width:18px;height:1px;background:currentColor}
+.sec-title{font-size:clamp(26px,6.5vw,40px);font-weight:800;letter-spacing:-.015em;margin-top:8px}
+.sec-intro{color:var(--muted);margin-top:10px;max-width:640px}
+.sec-head{margin-bottom:30px}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;overflow:hidden}
+@media (hover:hover){
+  .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(79,140,255,.12),transparent 60%)}
+  .card:hover::after{opacity:1}
+  .card:hover{border-color:var(--line-2)}
+}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:18px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stat-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.stat-ico .logo{width:20px;height:20px}
+.stat .num{font-size:clamp(24px,7vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .label{color:var(--muted);margin-top:6px;font-size:15px;line-height:1.45}
+.spark{display:block;width:100%;height:28px;margin-top:14px}
+.spark path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line-2)}
+.timeline::after{content:"";position:absolute;left:19px;top:20px;width:2px;height:calc(100% - 40px);background:var(--grad);transform-origin:top;transform:scaleY(var(--p,1))}
+.tl-item{position:relative;padding-left:58px;margin-bottom:16px}
+.tl-item:last-child{margin-bottom:0}
+.tl-node{position:absolute;left:0;top:18px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--card-solid);border:1px solid var(--line-2);z-index:1}
+.tl-node .logo{width:20px;height:20px}
+.tl-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-2);letter-spacing:.04em;margin-bottom:4px}
+.tl-item h3{font-size:19px;font-weight:700}
+.tl-item p{color:var(--muted);margin-top:6px}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:1fr;gap:16px}
+.project{display:flex;flex-direction:column;gap:14px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line-2)}
+.pill .logo{width:16px;height:16px}
+.project h3{font-size:22px;font-weight:800}
+.project .meta{color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{position:relative;padding:12px 14px 12px 50px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:8px;background:rgba(79,140,255,.16);color:#a9c6ff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.big-figure{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.1}
+
+/* Bar chart (shared) */
+.chart{padding:16px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.chart-title{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.bar-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;margin-bottom:10px}
+.bar-row:last-child{margin-bottom:0}
+.bar-label{font-size:14px;color:var(--muted);line-height:1.3}
+.bar-track{position:relative;height:30px;border-radius:6px;background:rgba(255,255,255,.04)}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 6px 6px 0;width:var(--w);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar-spend{background:#5b6785}
+.bar-rev{background:var(--accent)}
+.bar-val{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--w) + 8px);font-size:14px;font-weight:700;white-space:nowrap;color:var(--text)}
+.bar-val.inside{left:auto;right:8px;color:#fff}
+.bar-auto{position:absolute;left:0;top:3px;bottom:3px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:6px;border:1px dashed rgba(56,214,196,.6);color:var(--accent-2);font-size:13px;font-weight:700;white-space:nowrap}
+.bar-auto .logo{width:14px;height:14px}
+.js-anim .bar{transform:scaleX(0)}
+.js-anim .in .bar,.js-anim .bar.in{transform:scaleX(1)}
+.axis{display:flex;justify-content:space-between;margin:8px 0 0 106px;font-size:12px;color:var(--faint)}
+
+/* Before/after */
+.ba{display:grid;gap:14px}
+.ba-row h3{font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.ba-cols{display:grid;grid-template-columns:1fr;gap:10px}
+.ba-box{border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.ba-box small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.ba-before{background:rgba(255,255,255,.02)}
+.ba-before small{color:var(--faint)}
+.ba-after{background:rgba(56,214,196,.06);border-color:rgba(56,214,196,.3)}
+.ba-after small{color:var(--accent-2)}
+.ba-note{margin-top:18px;padding:18px 20px;border-left:3px solid var(--accent-2);background:rgba(56,214,196,.05);border-radius:0 14px 14px 0}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:1fr;gap:16px}
+.skills h3{font-size:19px;font-weight:700;margin-bottom:14px}
+.chips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chips li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.chips li::before{content:"";flex:none;width:7px;height:7px;margin-top:10px;border-radius:2px;background:var(--accent)}
+.tools{display:grid;gap:10px}
+.tool{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.tool-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--card-solid);border:1px solid var(--line-2);flex:none}
+.tool b{display:block;font-weight:700}
+.tool span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr;gap:16px;align-items:center}
+.contact-cta p{font-size:clamp(18px,4.8vw,22px);font-weight:600}
+.contact-cta .actions{flex-direction:column}
+.contact-cta .btn{width:100%}
+.email-text{color:var(--muted);font-size:15px;margin-top:12px;word-break:break-all}
+.qr-card{background:#fff;color:#111;border-radius:var(--radius);padding:18px;text-align:center;max-width:300px;width:100%;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.qr-card img{width:100%;height:auto;border-radius:8px}
+.qr-card figcaption{margin-top:10px;font-weight:700;font-size:16px}
+
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:15px}
+
+/* ===== Reveal (only when JS adds .js-anim) ===== */
+.js-anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js-anim .reveal.in{opacity:1;transform:none}
+
+/* ===== Larger screens ===== */
+@media (min-width:600px){
+  .wrap{padding:0 24px}
+  .platforms{grid-template-columns:repeat(4,1fr)}
+  .ba-cols{grid-template-columns:1fr 1fr}
+  .contact-cta .actions{flex-direction:row}
+  .contact-cta .btn{width:auto}
+  .bar-row{grid-template-columns:120px 1fr}
+  .axis{margin-left:130px}
+}
+@media (min-width:900px){
+  section{padding:96px 0}
+  .hero{padding:88px 0 80px}
+  .hero-grid{grid-template-columns:1.15fr .85fr}
+  .orbit{width:380px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .projects{grid-template-columns:1.1fr .9fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1.4fr 1fr}
+  .nav-links{justify-content:flex-end;mask-image:none;-webkit-mask-image:none}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .timeline::before,.timeline::after{left:20px;right:20px;top:19px;bottom:auto;width:auto;height:2px}
+  .timeline::after{width:calc(100% - 40px);transform-origin:left;transform:scaleX(var(--p,1))}
+  .tl-item{padding:64px 0 0;margin:0}
+  .tl-node{top:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#dau-trang" aria-label="Về đầu trang">TC</a>
+    <nav aria-label="Các phần của trang" style="flex:1;min-width:0;display:flex">
+      <ul class="nav-links">
+        <li><a href="#con-so">Con số</a></li>
+        <li><a href="#hanh-trinh">Hành trình</a></li>
+        <li><a href="#du-an">Dự án</a></li>
+        <li><a href="#claude">Claude</a></li>
+        <li><a href="#ky-nang">Kỹ năng</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+  <!-- 1. Hero -->
+  <section class="hero" id="dau-trang">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="status reveal"><i aria-hidden="true"></i>Gần 3 năm làm ads · Hiện làm tự do</div>
+          <h1 class="reveal">Nguyễn <span class="grad-text">Thành Công</span></h1>
+          <p class="lead reveal">Mình làm marketing chuyên về mảng Facebook Ads, TikTok Ads và Google Ads</p>
+          <p class="sub reveal">Và mình dùng Claude AI để tự động hóa phần việc lặp lại mỗi ngày.</p>
+          <div class="actions reveal">
+            <a class="btn btn-primary" href="#lien-he">Liên hệ với mình <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#du-an">Xem dự án</a>
+          </div>
+        </div>
+
+        <div class="orbit reveal" aria-hidden="true">
+          <div class="ring ring-2"></div>
+          <div class="ring ring-1"></div>
+          <div class="spin">
+            <span class="node n-top"><i class="logo lg-fb"></i></span>
+            <span class="node n-right"><i class="logo lg-tt"></i></span>
+            <span class="node n-bottom"><i class="logo lg-gg"></i></span>
+          </div>
+          <div class="spin spin-rev" style="inset:14%">
+            <span class="node n-left" style="left:0;top:50%"><i class="logo lg-cl"></i></span>
+          </div>
+          <div class="core"><b>TC</b><small>Ads · AI</small></div>
+        </div>
+      </div>
+
+      <ul class="platforms reveal" aria-label="Nền tảng mình làm" style="list-style:none;padding:0">
+        <li class="platform"><i class="logo lg-fb" aria-hidden="true"></i>Facebook Ads</li>
+        <li class="platform"><i class="logo lg-tt" aria-hidden="true"></i>TikTok Ads</li>
+        <li class="platform"><i class="logo lg-gg" aria-hidden="true"></i>Google Ads</li>
+        <li class="platform"><i class="logo lg-cl" aria-hidden="true"></i>Claude AI</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Con số nổi bật -->
+  <section class="sec-alt" id="con-so">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Con số nổi bật</div>
+        <h2 class="sec-title">Vài con số mình đã làm được</h2>
+      </div>
+      <div class="stats">
+        <div class="card stat reveal">
+          <div class="stat-top"><span class="stat-ico"><i class="logo lg-fb" aria-hidden="true"></i></span></div>
+          <div class="num"><span class="count" data-to="700">700</span> triệu</div>
+          <p class="label">doanh thu trong 1 tháng</p>
+        </div>
+        <div class="card stat reveal">
+          <div class="stat-top"><span class="stat-ico"><i class="logo lg-fb" aria-hidden="true"></i></span></div>
+          <div class="num">~<span class="count" data-to="400">400</span> triệu</div>
+          <p class="label">ngân sách ads/tháng</p>
+        </div>
+        <div class="card stat reveal">
+          <div class="stat-top"><span class="stat-ico"><i class="logo lg-gg" aria-hidden="true"></i></span></div>
+          <div class="num">~<span class="count" data-to="50">50</span></div>
+          <p class="label">tài khoản quảng cáo trong 1 MCC</p>
+        </div>
+        <div class="card stat reveal">
+          <div class="stat-top"><span class="stat-ico"><i class="logo lg-globe" aria-hidden="true"></i></span></div>
+          <div class="num">~<span class="count" data-to="2000">2.000</span> $</div>
+          <p class="label">mỗi tháng doanh số affiliate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Hành trình -->
+  <section id="hanh-trinh">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Hành trình</div>
+        <h2 class="sec-title">Mình đã đi qua những chặng này</h2>
+      </div>
+      <ol class="timeline">
+        <li class="tl-item reveal">
+          <span class="tl-node" aria-hidden="true"><i class="logo lg-fb"></i></span>
+          <div class="card">
+            <span class="tl-tag">2024</span>
+            <h3>Làm Facebook Ads ở công ty</h3>
+            <p>Ngành thực phẩm hỗ trợ sức khỏe.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <span class="tl-node" aria-hidden="true"><i class="logo lg-tt"></i></span>
+          <div class="card">
+            <span class="tl-tag">Sau khoảng 2 tháng</span>
+            <h3>Lên leader TikTok</h3>
+            <p>Nhờ test ra quảng cáo hiệu quả. Mình chia sẻ kinh nghiệm cho các chi nhánh khác của công ty.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <span class="tl-node" aria-hidden="true"><i class="logo lg-globe"></i></span>
+          <div class="card">
+            <span class="tl-tag">2025 đến nay</span>
+            <h3>Làm tự do</h3>
+            <p>Chạy ads kiếm hoa hồng affiliate cho website nước ngoài.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Dự án tiêu biểu -->
+  <section class="sec-alt" id="du-an">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Dự án tiêu biểu</div>
+        <h2 class="sec-title">Hai dự án mình tâm đắc</h2>
+      </div>
+      <div class="projects">
+        <article class="card project reveal">
+          <span class="pill"><i class="logo lg-fb" aria-hidden="true"></i>Facebook Ads · Tháng 9/2024</span>
+          <h3>700 triệu trong 1 tháng</h3>
+          <p class="meta">Ngành thực phẩm hỗ trợ sức khỏe.</p>
+
+          <figure class="chart" style="margin:0">
+            <figcaption class="chart-title">Tháng 9/2024 (triệu đồng)</figcaption>
+            <div class="bar-row" title="Chi phí ads: khoảng 400 triệu">
+              <span class="bar-label">Chi phí ads</span>
+              <div class="bar-track"><span class="bar bar-spend" style="--w:57.1%"></span><span class="bar-val" style="--w:57.1%">~400</span></div>
+            </div>
+            <div class="bar-row" title="Doanh thu: 700 triệu">
+              <span class="bar-label">Doanh thu</span>
+              <div class="bar-track"><span class="bar bar-rev" style="--w:100%"></span><span class="bar-val inside" style="--w:100%">700</span></div>
+            </div>
+            <p class="sr-only">Chi phí ads khoảng 400 triệu, doanh thu 700 triệu.</p>
+          </figure>
+
+          <p class="meta">Cách mình làm:</p>
+          <ol class="steps">
+            <li>Test ra được bài quảng cáo hiệu quả</li>
+            <li>Đẩy quảng cáo đến đúng tệp khách hàng</li>
+            <li>Tăng giảm ngân sách theo hiệu quả từng ngày: ngày tốt đẩy lên 15–20 triệu, có ngày hơn 20 triệu</li>
+          </ol>
+        </article>
+        <article class="card project reveal">
+          <span class="pill"><i class="logo lg-globe" aria-hidden="true"></i>Làm tự do · 2025 đến nay</span>
+          <h3>Affiliate cho website nước ngoài</h3>
+          <p class="meta">Mình chạy ads, nhận hoa hồng affiliate cho các website nước ngoài.</p>
+          <div>
+            <div class="big-figure grad-text">~2.000 $/tháng</div>
+            <p class="meta">doanh số ổn định</p>
+          </div>
+          <div class="chart">
+            <div class="chart-title">Quy mô đang quản lý</div>
+            <div class="tool" style="background:transparent;border:0;padding:0">
+              <span class="tool-ico"><i class="logo lg-gg" aria-hidden="true"></i></span>
+              <div><b>1 MCC · ~50 tài khoản · ~50 chiến dịch</b><span>Báo cáo tự động theo khung giờ bằng Claude</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tự động hóa bằng Claude -->
+  <section id="claude">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Chia sẻ</div>
+        <h2 class="sec-title">Mình tự động hóa ads bằng Claude</h2>
+        <p class="sec-intro">Nếu bạn đang tìm hiểu ads, đây là mấy việc mình đã giao cho Claude AI làm thay từ khi làm tự do.</p>
+      </div>
+
+      <figure class="chart reveal" style="margin:0 0 16px">
+        <figcaption class="chart-title">Thời gian mình phải tự làm (phút)</figcaption>
+        <div class="bar-row" title="Báo cáo chi phí, trước: khoảng 2 tiếng">
+          <span class="bar-label">Báo cáo · trước</span>
+          <div class="bar-track"><span class="bar bar-spend" style="--w:100%"></span><span class="bar-val inside" style="--w:100%">~2 tiếng</span></div>
+        </div>
+        <div class="bar-row" title="Báo cáo chi phí, bây giờ: Claude tự làm mỗi sáng theo giờ đã cài">
+          <span class="bar-label">Báo cáo · nay</span>
+          <div class="bar-track"><span class="bar-auto"><i class="logo lg-cl" aria-hidden="true"></i>Claude tự làm</span></div>
+        </div>
+        <div class="bar-row" title="Lên camp, trước: khoảng 20 phút mỗi camp">
+          <span class="bar-label">Lên camp · trước</span>
+          <div class="bar-track"><span class="bar bar-spend" style="--w:16.7%"></span><span class="bar-val" style="--w:16.7%">~20 phút/camp</span></div>
+        </div>
+        <div class="bar-row" title="Lên camp, bây giờ: Claude tự làm">
+          <span class="bar-label">Lên camp · nay</span>
+          <div class="bar-track"><span class="bar-auto"><i class="logo lg-cl" aria-hidden="true"></i>Claude tự làm</span></div>
+        </div>
+        <div class="axis" aria-hidden="true"><span>0</span><span>60</span><span>120</span></div>
+      </figure>
+
+      <div class="ba">
+        <div class="card ba-row reveal">
+          <h3><i class="logo lg-cl" aria-hidden="true"></i>Tìm dự án</h3>
+          <div class="ba-cols">
+            <div class="ba-box ba-before"><small>Trước</small>Tự tìm, lâu</div>
+            <div class="ba-box ba-after"><small>Bây giờ</small>Nhanh hơn nhờ Claude</div>
+          </div>
+        </div>
+      </div>
+      <p class="ba-note reveal">Báo cáo chạy theo khung giờ giúp mình nắm rõ chi phí từng chiến dịch, dù đang quản lý khoảng 50 tài khoản và khoảng 50 chiến dịch.</p>
+    </div>
+  </section>
+
+  <!-- 6. Kỹ năng -->
+  <section class="sec-alt" id="ky-nang">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Kỹ năng</div>
+        <h2 class="sec-title">Mình làm tốt những việc này</h2>
+      </div>
+      <div class="skills">
+        <div class="card reveal">
+          <h3>Chuyên môn ads</h3>
+          <ul class="chips">
+            <li>Test bài quảng cáo để tìm bài hiệu quả</li>
+            <li>Nhắm đúng tệp khách hàng</li>
+            <li>Tăng giảm ngân sách theo hiệu quả từng ngày (từng chạy 400 triệu/tháng)</li>
+            <li>Quản lý nhiều tài khoản cùng lúc (1 MCC khoảng 50 tài khoản, khoảng 50 chiến dịch)</li>
+            <li>Chạy affiliate cho thị trường nước ngoài</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Công cụ</h3>
+          <div class="tools">
+            <div class="tool"><span class="tool-ico"><i class="logo lg-cl" aria-hidden="true"></i></span><div><b>Claude AI</b><span>Tự động báo cáo chi phí, lên camp, tìm dự án</span></div></div>
+            <div class="tool"><span class="tool-ico"><i class="logo lg-fb" aria-hidden="true"></i></span><div><b>Facebook Ads Manager</b></div></div>
+            <div class="tool"><span class="tool-ico"><i class="logo lg-tt" aria-hidden="true"></i></span><div><b>TikTok Ads Manager</b></div></div>
+            <div class="tool"><span class="tool-ico"><i class="logo lg-gg" aria-hidden="true"></i></span><div><b>Google Ads</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Liên hệ -->
+  <section id="lien-he">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Liên hệ</div>
+        <h2 class="sec-title">Mình nói chuyện nhé</h2>
+      </div>
+      <div class="contact">
+        <div class="card contact-cta reveal">
+          <p>Bạn đang tìm hiểu về ads hoặc cần người chạy ads? Nhắn mình nhé.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:nguyenthanhcong2412203@gmail.com">Gửi email cho mình <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://www.facebook.com/imcongnt" target="_blank" rel="noopener"><i class="logo lg-fb" aria-hidden="true"></i>Nhắn qua Facebook</a>
+          </div>
+          <p class="email-text">nguyenthanhcong2412203@gmail.com</p>
+        </div>
+        <figure class="qr-card reveal" style="margin-top:0;margin-bottom:0">
+          <img src="zalo-qr.png" alt="Mã QR danh thiếp Zalo của Nguyễn Thành Công" width="984" height="1200" loading="lazy">
+          <figcaption>Quét để kết bạn Zalo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 8. Chân trang -->
+<footer>
+  <div class="wrap">© 2026 Nguyễn Thành Công</div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  var root = document.documentElement;
+
+  // Reveal + bar grow (content stays visible if JS or IO is missing, or motion is reduced)
+  if (hasIO && !reduce){
+    root.classList.add('js-anim');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal, .chart').forEach(function(el){ io.observe(el); });
+  }
+
+  // Count-up: HTML already holds the real value; animate only when it is off-screen at load
+  if (hasIO && !reduce){
+    var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var el = e.target, to = +el.dataset.to, t0 = null, dur = 1300;
+        function step(t){
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(to * k));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        setTimeout(function(){ el.textContent = fmt(to); }, dur + 300);
+      });
+    }, {threshold:0});
+    document.querySelectorAll('.count').forEach(function(el){
+      if (el.getBoundingClientRect().top > window.innerHeight){ el.textContent = '0'; cio.observe(el); }
+    });
+  }
+
+  // Scroll progress + timeline fill
+  var bar = document.querySelector('.progress');
+  var tl = document.querySelector('.timeline');
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var max = root.scrollHeight - root.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? root.scrollTop / max : 0) + ')';
+    if (tl && !reduce){
+      var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.min(Math.max((vh * 0.75 - r.top) / (r.height || 1), 0), 1);
+      tl.style.setProperty('--p', p.toFixed(3));
+    }
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  // Card spotlight follows the pointer (desktop hover only)
+  if (window.matchMedia('(hover:hover)').matches){
+    document.addEventListener('pointermove', function(e){
+      var c = e.target.closest && e.target.closest('.card');
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  // Highlight current section in nav
+  if (hasIO){
+    var links = document.querySelectorAll('.nav-links a'), map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = map[e.target.id];
+        if (!a || !e.isIntersecting) return;
+        links.forEach(function(l){ l.classList.remove('active'); l.removeAttribute('aria-current'); });
+        a.classList.add('active'); a.setAttribute('aria-current','true');
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) navIo.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
